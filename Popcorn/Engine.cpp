@@ -60,8 +60,8 @@ int AsEngine::On_Key_Down(EKey_Type key_type)
 	case EKT_Left:
 		Platform.X_Pos -= Platform.Platform_X_Step;
 
-		if (Platform.X_Pos <= AsBorder::Border_X_Offset)
-			Platform.X_Pos = AsBorder::Border_X_Offset;
+		if (Platform.X_Pos <= AsConfig::Border_X_Offset)
+			Platform.X_Pos = AsConfig::Border_X_Offset;
 
 		Platform.Redraw(this);
 		break;
@@ -69,8 +69,8 @@ int AsEngine::On_Key_Down(EKey_Type key_type)
 	case EKT_Right:
 		Platform.X_Pos += Platform.Platform_X_Step;
 
-		if (Platform.X_Pos >= ALevel::Max_X_Pos - Platform.Platform_Width + 1)
-			Platform.X_Pos = ALevel::Max_X_Pos - Platform.Platform_Width + 1;
+		if (Platform.X_Pos >= AsConfig::Max_X_Pos - Platform.Platform_Width + 1)
+			Platform.X_Pos = AsConfig::Max_X_Pos - Platform.Platform_Width + 1;
 
 		Platform.Redraw(this);
 		break;

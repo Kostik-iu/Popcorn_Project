@@ -4,7 +4,7 @@
 #include "Config.h"
 
 
-char Level_01[ALevel::Level_Height][ALevel::Level_Width] =
+char ALevel::Level_01[AsConfig::Level_Height][AsConfig::Level_Width] =
 {
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 	1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
@@ -39,10 +39,10 @@ void ALevel::Init()
 	AsConfig::Create_Pen_Brush(255, 85, 85, Brick_Red_Pen, Brick_Red_Brush);
 	AsConfig::Create_Pen_Brush(85, 255, 255, Brick_Blue_Pen, Brick_Blue_Brush);
 
-	Level_Rect.left = Level_X_Offset * AsConfig::Global_Scale;
-	Level_Rect.top = Level_Y_Offset * AsConfig::Global_Scale;
-	Level_Rect.right = Level_Rect.left + Cell_Width * Level_Width * AsConfig::Global_Scale;
-	Level_Rect.bottom = Level_Rect.top + Cell_Height * Level_Height * AsConfig::Global_Scale;
+	Level_Rect.left = AsConfig::Level_X_Offset * AsConfig::Global_Scale;
+	Level_Rect.top = AsConfig::Level_Y_Offset * AsConfig::Global_Scale;
+	Level_Rect.right = Level_Rect.left + AsConfig::Cell_Width * AsConfig::Level_Width * AsConfig::Global_Scale;
+	Level_Rect.bottom = Level_Rect.top + AsConfig::Cell_Height * AsConfig::Level_Height * AsConfig::Global_Scale;
 }
 
 //------------------------------------------------------------------------------------------------------------
@@ -51,11 +51,40 @@ void ALevel::Check_Level_Brick_Hit(int next_x_pos, int& next_y_pos, double& ball
 {// Корректируем позицию при отражении от кирпичей
 
 	int i, j;
-	int brick_y_pos = Level_Y_Offset + Level_Height * Cell_Height;
+	int brick_y_pos = AsConfig::Level_Y_Offset + AsConfig::Level_Height * AsConfig::Cell_Height;
+	// int brick_bottom_y;
 
-	for (i = Level_Height - 1; i >= 0; i--)
+
+
+/*  // Поиск кирпича по координатам центра мяча   
+
+   int ball_center_x = next_x_pos + AsConfig::Ball_Size / 2;    
+	int ball_center_y = next_y_pos + AsConfig::Ball_Size / 2;
+
+	if (ball_center_x < Level_X_Offset || ball_center_x >= Level_Right_Bound)
 	{
-		for (j = 0; j < Level_Width; j++)
+		return;
+	}
+    if (ball_center_y < Level_Y_Offset || ball_center_y >=  Level_Bottom_Bound)
+	{
+		return;
+	}
+	int ball_column = (ball_center_x - Level_X_Offset) / Cell_Width; //  Столбец кирпича
+	int ball_row = (ball_center_y - Level_Y_Offset) / Cell_Height; // Строка кирпича 
+
+
+	if (Level_01[ball_row][ball_column] != 0) 
+	{
+		Level_01[ball_row][ball_column] = 0;
+	}
+
+	brick_bottom_y = Level_Y_Offset + (ball_row + 1) * Cell_Height;*/
+	//------------------------------------------------------------------------------------------------------------
+	
+
+	for (i = AsConfig::Level_Height - 1; i >= 0; i--)
+	{
+		for (j = 0; j < AsConfig::Level_Width; j++)
 		{
 			if (Level_01[i][j] == 0)
 				continue;
@@ -67,8 +96,7 @@ void ALevel::Check_Level_Brick_Hit(int next_x_pos, int& next_y_pos, double& ball
 			}
 		}
 
-		brick_y_pos -= Cell_Height;
-
+		brick_y_pos -= AsConfig::Cell_Height;
 
 	}
 }
@@ -84,9 +112,9 @@ void ALevel::Draw(HDC hdc, RECT& paint_area)
 
 	int i, j;
 
-	for (i = 0; i < Level_Height; i++)
-		for (j = 0; j < Level_Width; j++)
-			Draw_Brick(hdc, Level_X_Offset + j * Cell_Width, Level_Y_Offset + i * Cell_Height, (EBrick_Type)Level_01[i][j]);
+	for (i = 0; i < AsConfig::Level_Height; i++)
+		for (j = 0; j < AsConfig::Level_Width; j++)
+			Draw_Brick(hdc, AsConfig::Level_X_Offset + j * AsConfig::Cell_Width, AsConfig::Level_Y_Offset + i * AsConfig::Cell_Height, (EBrick_Type)Level_01[i][j]);
 }
 
 //------------------------------------------------------------------------------------------------------------

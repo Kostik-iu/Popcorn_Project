@@ -28,6 +28,8 @@ public:
 private:
 	int Ball_X_Pos, Ball_Y_Pos;
 	double Ball_Speed;
+	
+	
 
 	HWND Hwnd;
 	RECT Ball_Rect, Prev_Ball_Rect;

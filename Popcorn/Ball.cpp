@@ -1,6 +1,7 @@
 #include "Ball.h"
 #include "Engine.h"
 
+
 ABall::ABall()
 	: Ball_Direction(M_PI - M_PI_4), Ball_Pen(nullptr), Ball_Brush(nullptr), Ball_X_Pos(20), Ball_Y_Pos(170), Ball_Speed(3.0), Hwnd(nullptr), Ball_Rect{}, Prev_Ball_Rect{}
 {
@@ -44,24 +45,26 @@ void ABall::Draw(HDC hdc, RECT& paint_area, AsEngine* engine)
 void ABall::Move(AsEngine* engine, ALevel* level, AsPlatform* platform)
 {
 	int next_x_pos, next_y_pos;
-	int max_x_pos = ALevel::Max_X_Pos - Ball_Size;
+	int max_x_pos = AsConfig::Max_X_Pos - Ball_Size;
 	int Y_Pos = AsPlatform::Y_Pos - Ball_Size;
 
 	Prev_Ball_Rect = Ball_Rect;
 
 	next_x_pos = Ball_X_Pos + (int)(Ball_Speed * cos(Ball_Direction));
 	next_y_pos = Ball_Y_Pos - (int)(Ball_Speed * sin(Ball_Direction));
+	
+	bool is_moving_down = next_y_pos > Ball_Y_Pos;
 
 	// Корректируем позицию при отражении от рамки
-	if (next_x_pos < AsBorder::Border_X_Offset)
+	if (next_x_pos < AsConfig::Border_X_Offset)
 	{
-		next_x_pos = ALevel::Level_X_Offset - (next_x_pos - ALevel::Level_X_Offset);
+		next_x_pos = AsConfig::Level_X_Offset - (next_x_pos - AsConfig::Level_X_Offset);
 		Ball_Direction = M_PI - Ball_Direction;
 	}
 
-	if (next_y_pos < AsBorder::Border_Y_Offset)
+	if (next_y_pos < AsConfig::Border_Y_Offset)
 	{
-		next_y_pos = AsBorder::Border_Y_Offset - (next_y_pos - AsBorder::Border_Y_Offset);
+		next_y_pos = AsConfig::Border_Y_Offset - (next_y_pos - AsConfig::Border_Y_Offset);
 		Ball_Direction = -Ball_Direction;
 	}
 
@@ -71,9 +74,9 @@ void ABall::Move(AsEngine* engine, ALevel* level, AsPlatform* platform)
 		Ball_Direction = M_PI - Ball_Direction;
 	}
 
-	if (next_y_pos > ALevel::Max_Y_Pos)
+	if (next_y_pos > AsConfig::Max_Y_Pos)
 	{
-		next_y_pos = ALevel::Max_Y_Pos - (next_y_pos - ALevel::Max_Y_Pos);
+		next_y_pos = AsConfig::Max_Y_Pos - (next_y_pos - AsConfig::Max_Y_Pos);
 		Ball_Direction = M_PI + (M_PI - Ball_Direction);
 	}
 
