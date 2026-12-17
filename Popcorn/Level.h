@@ -37,7 +37,7 @@ public:
 	
 	
 	static const int Level_Right_Bound = AsConfig::Level_X_Offset + (AsConfig::Cell_Width * AsConfig::Level_Width);
-	static const int Level_Bottom_Bound = AsConfig::Level_Y_Offset + (AsConfig::Cell_Height + AsConfig::Level_Height);
+	static const int Level_Bottom_Bound = AsConfig::Level_Y_Offset + (AsConfig::Cell_Height * AsConfig::Level_Height);
 
 	
 

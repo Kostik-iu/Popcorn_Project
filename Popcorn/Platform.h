@@ -18,7 +18,6 @@ public:
 	void Redraw(AsEngine* engine);
 	void Draw(HDC hdc, AsEngine* engine, RECT& paint_area);
 
-	static const int Y_Pos = 185;
 
 	int Platform_X_Step;
 	int X_Pos;

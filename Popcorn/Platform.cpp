@@ -28,7 +28,7 @@ void AsPlatform::Redraw(AsEngine* engine)
 	Prev_Platform_Rect = Platform_Rect;
 
 	Platform_Rect.left = X_Pos * AsConfig::Global_Scale;
-	Platform_Rect.top = Y_Pos * AsConfig::Global_Scale;
+	Platform_Rect.top = AsConfig::Platform_Y_Pos * AsConfig::Global_Scale;
 	Platform_Rect.right = Platform_Rect.left + Platform_Width * AsConfig::Global_Scale;
 	Platform_Rect.bottom = Platform_Rect.top + Platform_Height * AsConfig::Global_Scale;
 
@@ -40,7 +40,7 @@ void AsPlatform::Draw(HDC hdc, AsEngine* engine, RECT& paint_area)
 {// Рисуем платформу
 
 	int x = X_Pos;
-	int y = Y_Pos;
+	int y = AsConfig::Platform_Y_Pos;
 
 	RECT intersection_rect;
 

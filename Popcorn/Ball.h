@@ -22,15 +22,12 @@ public:
 	double Ball_Direction;
 	static const int Ball_Size = AsConfig::Ball_Size;
 
+private:
 	HPEN  Ball_Pen;
 	HBRUSH  Ball_Brush;
 
-private:
 	int Ball_X_Pos, Ball_Y_Pos;
 	double Ball_Speed;
-	
-	
-
 	HWND Hwnd;
 	RECT Ball_Rect, Prev_Ball_Rect;
 

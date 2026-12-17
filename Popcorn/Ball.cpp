@@ -46,13 +46,13 @@ void ABall::Move(AsEngine* engine, ALevel* level, AsPlatform* platform)
 {
 	int next_x_pos, next_y_pos;
 	int max_x_pos = AsConfig::Max_X_Pos - Ball_Size;
-	int Y_Pos = AsPlatform::Y_Pos - Ball_Size;
+	int Y_Pos = AsConfig::Platform_Y_Pos - Ball_Size;
 
 	Prev_Ball_Rect = Ball_Rect;
 
 	next_x_pos = Ball_X_Pos + (int)(Ball_Speed * cos(Ball_Direction));
 	next_y_pos = Ball_Y_Pos - (int)(Ball_Speed * sin(Ball_Direction));
-	
+
 	bool is_moving_down = next_y_pos > Ball_Y_Pos;
 
 	// Корректируем позицию при отражении от рамки
@@ -91,7 +91,7 @@ void ABall::Move(AsEngine* engine, ALevel* level, AsPlatform* platform)
 	}
 
 	// Корректируем позицию при отражении от кирпичей
-	level->Check_Level_Brick_Hit (next_x_pos, next_y_pos, Ball_Direction);
+	level->Check_Level_Brick_Hit(next_x_pos, next_y_pos, Ball_Direction);
 
 	// Смещаем шарик
 	Ball_X_Pos = next_x_pos;
@@ -102,7 +102,9 @@ void ABall::Move(AsEngine* engine, ALevel* level, AsPlatform* platform)
 	Ball_Rect.right = Ball_Rect.left + Ball_Size * AsConfig::Global_Scale;
 	Ball_Rect.bottom = Ball_Rect.top + Ball_Size * AsConfig::Global_Scale;
 
-	InvalidateRect(engine->Hwnd, &Prev_Ball_Rect, FALSE);
-	InvalidateRect(engine->Hwnd, &Ball_Rect, FALSE);
+	InvalidateRect(Hwnd, &Prev_Ball_Rect, FALSE);
+	InvalidateRect(Hwnd, &Ball_Rect, FALSE);
+
+
 }
 //------------------------------------------------------------------------------------------------------------
